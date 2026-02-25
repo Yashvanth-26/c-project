@@ -1,0 +1,170 @@
+#include <stdio.h> 
+#include <stdlib.h> 
+#include <string.h> 
+struct Patient { 
+int id; 
+char name[50]; 
+int age; 
+char gender[10]; 
+char disease[50]; 
+}; 
+struct Patient patients[100]; 
+int count = 0; 
+void addPatient(); 
+void displayPatients(); 
+void searchPatient(); 
+void updatePatient(); 
+void deletePatient(); 
+void generateReport(); 
+void menu(); 
+int main() { 
+int choice; 
+    while (1) { 
+        menu(); 
+        printf("Enter your choice: "); 
+        scanf("%d", &choice); 
+        switch (choice) { 
+            case 1: addPatient(); break; 
+            case 2: displayPatients(); break; 
+            case 3: searchPatient(); break; 
+            case 4: updatePatient(); break; 
+            case 5: deletePatient(); break; 
+            case 6: generateReport(); break; 
+            case 7:  
+                printf("\nExiting system. Thank you!\n"); 
+                exit(0); 
+            default:  
+                printf("\nInvalid choice! Try again.\n"); 
+        } 
+    } 
+    return 0; 
+} 
+ 
+void menu() { 
+    printf("\n===== HOSPITAL MANAGEMENT SYSTEM =====\n"); 
+    printf("1. Add Patient\n"); 
+    printf("2. Display All Patients\n"); 
+    printf("3. Search Patient\n"); 
+    printf("4. Update Patient Record\n"); 
+    printf("5. Delete Patient Record\n"); 
+    printf("6. Generate Report\n"); 
+    printf("7. Exit\n"); 
+    printf("======================================\n"); 
+} 
+ 
+void addPatient() { 
+    if (count >= 100) { 
+        printf("\nPatient list full!\n"); 
+        return; 
+    } 
+    printf("\nEnter Patient ID: "); 
+    scanf("%d", &patients[count].id); 
+    printf("Enter Name: "); 
+    scanf(" %[^\n]", patients[count].name); 
+    printf("Enter Age: "); 
+    scanf("%d", &patients[count].age); 
+    printf("Enter Gender: "); 
+    scanf("%s", patients[count].gender); 
+    printf("Enter Disease: "); 
+    scanf(" %[^\n]", patients[count].disease); 
+    count++; 
+    printf("\nPatient added successfully!\n"); 
+} 
+ 
+void displayPatients() { 
+    int i; 
+    if (count == 0) { 
+        printf("\nNo patient records available!\n"); 
+        return; 
+    } 
+    printf("\nID\tName\t\tAge\tGender\tDisease\n"); 
+    printf("----------------------------------------------------\n"); 
+    for (i = 0; i < count; i++) { 
+        printf("%d\t%-10s\t%d\t%-6s\t%s\n",  
+               patients[i].id, patients[i].name,  
+               patients[i].age, patients[i].gender,  
+               patients[i].disease); 
+    } 
+} 
+ 
+void searchPatient() { 
+    int id, i, found = 0; 
+    printf("\nEnter Patient ID to search: "); 
+    scanf("%d", &id); 
+    for (i = 0; i < count; i++) { 
+        if (patients[i].id == id) { 
+            printf("\n--- Patient Found ---\n"); 
+            printf("ID      : %d\n", patients[i].id); 
+            printf("Name    : %s\n", patients[i].name); 
+            printf("Age     : %d\n", patients[i].age); 
+            printf("Gender  : %s\n", patients[i].gender); 
+            printf("Disease : %s\n", patients[i].disease); 
+            found = 1; 
+            break; 
+        } 
+    } 
+    if (!found) { 
+        printf("\nPatient not found!\n"); 
+    } 
+} 
+ 
+void updatePatient() { 
+    int id, i, found = 0; 
+    printf("\nEnter Patient ID to update: "); 
+    scanf("%d", &id); 
+    for (i = 0; i < count; i++) { 
+        if (patients[i].id == id) { 
+            printf("\nCurrent Record:\n"); 
+            printf("Name: %s, Age: %d, Gender: %s, Disease: %s\n", 
+                   patients[i].name, patients[i].age,  
+                   patients[i].gender, patients[i].disease); 
+            printf("\nEnter New Age: "); 
+            scanf("%d", &patients[i].age); 
+            printf("Enter New Disease: "); 
+            scanf(" %[^\n]", patients[i].disease); 
+            printf("\nRecord updated successfully!\n"); 
+            found = 1; 
+            break; 
+        } 
+    } 
+    if (!found) { 
+        printf("\nPatient not found!\n"); 
+    } 
+} 
+ 
+void deletePatient() { 
+    int id, i, j, found = 0; 
+    printf("\nEnter Patient ID to delete: "); 
+    scanf("%d", &id); 
+    for (i = 0; i < count; i++) { 
+        if (patients[i].id == id) { 
+            for (j = i; j < count - 1; j++) { 
+                patients[j] = patients[j + 1]; 
+            } 
+            count--; 
+            printf("\nPatient record deleted successfully!\n"); 
+            found = 1; 
+            break; 
+        } 
+    } 
+    if (!found) { 
+        printf("\nPatient not found!\n"); 
+    } 
+} 
+ 
+void generateReport() { 
+    int i, totalPatients = count; 
+    int male = 0, female = 0; 
+    for (i = 0; i < count; i++) { 
+        if (strcmp(patients[i].gender, "Male") == 0 || strcmp(patients[i].gender, "male") == 0) 
+            male++; 
+        else if (strcmp(patients[i].gender, "Female") == 0 || strcmp(patients[i].gender, 
+"female") == 0) 
+            female++; 
+    } 
+    printf("\n===== Hospital Report =====\n"); 
+    printf("Total Patients : %d\n", totalPatients); 
+    printf("Male Patients  : %d\n", male); 
+    printf("Female Patients: %d\n", female); 
+    printf("===========================\n"); 
+}
